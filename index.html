@@ -132,3 +132,1038 @@
 
     .progress-fill {
       height: 100%;
+      width: 33.33%;
+      background: linear-gradient(90deg, var(--primary), #818cf8, var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Main Panel */
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    /* Fraction Display */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 3px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .frac .num {
+      border-bottom: 2.5px solid currentColor;
+      padding: 0 6px 2px;
+      min-width: 1.4em;
+      text-align: center;
+    }
+
+    .frac .den {
+      padding: 2px 6px 0;
+      min-width: 1.4em;
+      text-align: center;
+    }
+
+    .frac-lg {
+      font-size: 1.7rem;
+    }
+
+    /* Step 1: Interactive Learn */
+    .learn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .interactive-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .interactive-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .svg-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px auto;
+      max-width: 100%;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .clickable-slice {
+      cursor: pointer;
+      transition: transform 0.15s ease, fill 0.15s ease;
+    }
+
+    .clickable-slice:hover {
+      opacity: 0.88;
+    }
+
+    .explain-callout {
+      background: #eef2ff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .term-badge {
+      background: #fff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Step 2: Quiz */
+    .quiz-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .quiz-question {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    .feedback-box.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback-box.err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Step 3: Sub-tabs & Practice */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-tab-btn.active {
+      background: #eef2ff;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .sub-panel {
+      display: none;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .sub-panel.active {
+      display: block;
+    }
+
+    .explain-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .explain-card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .explain-card p {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      overflow-wrap: break-word;
+    }
+
+    .visual-eq {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .eq-part {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .eq-part svg {
+      max-width: 84px;
+      width: 100%;
+      height: auto;
+    }
+
+    .eq-symbol {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* LTR Math Exercises */
+    .exercise-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .exercise-item {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .exercise-eq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.25rem;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+
+    .ans-input {
+      width: 48px;
+      height: 36px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      direction: ltr;
+    }
+
+    .ans-input:focus {
+      border-color: var(--primary);
+    }
+
+    .ex-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .ex-status.ok { color: var(--success); }
+    .ex-status.err { color: var(--danger); }
+
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .brand h1 { font-size: 1rem; }
+      .tab-btn { font-size: 0.82rem; padding: 5px 4px; }
+      .sub-tab-btn { font-size: 0.8rem; padding: 5px 4px; }
+      .panel { padding: 12px; }
+      .eq-part svg { max-width: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Compact Top Bar -->
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <span style="font-size:1.3rem;">🍕</span>
+          <h1>הרפתקת השברים</h1>
+        </div>
+        <div class="score-pill">⭐ <span id="starCount">0</span> כוכבים</div>
+      </div>
+      <nav class="nav-tabs" aria-label="שלבי הלמידה">
+        <button class="tab-btn active" onclick="goToStep(1)">1. לומדים</button>
+        <button class="tab-btn" onclick="goToStep(2)">2. חידון תמונות</button>
+        <button class="tab-btn" onclick="goToStep(3)">3. תרגול</button>
+      </nav>
+      <div class="progress-wrap" aria-label="התקדמות">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <!-- STEP 1: Learn -->
+    <section id="step1" class="panel active">
+      <h2 class="section-title">מהו שבר?</h2>
+      <p class="section-subtitle">שבר מתאר <strong>חלק מתוך שלם</strong>. לחץ על הפרוסות של הפיצה ועל קוביות השוקולד וראה איך השבר משתנה!</p>
+
+      <div class="learn-grid">
+        <!-- Pizza -->
+        <div class="interactive-card">
+          <h3>פיצה (8 פרוסות שוות)</h3>
+          <div class="svg-box" id="learnPizzaSvg"></div>
+          <div>
+            החלק הצבוע:
+            <span class="frac frac-lg" style="color:var(--primary-dark);">
+              <span class="num" id="pizzaNum">3</span>
+              <span class="den">8</span>
+            </span>
+          </div>
+          <div class="controls-row">
+            <button class="btn btn-secondary" onclick="setPizza(0)">נקה</button>
+            <button class="btn btn-secondary" onclick="setPizza(4)">חצי (4/8)</button>
+            <button class="btn btn-secondary" onclick="setPizza(8)">שלם (8/8)</button>
+          </div>
+        </div>
+
+        <!-- Chocolate -->
+        <div class="interactive-card">
+          <h3>חפיסת שוקולד (6 קוביות שוות)</h3>
+          <div class="svg-box" id="learnChocoSvg"></div>
+          <div>
+            החלק הצבוע:
+            <span class="frac frac-lg" style="color:#5c3317;">
+              <span class="num" id="chocoNum">2</span>
+              <span class="den">6</span>
+            </span>
+          </div>
+          <div class="controls-row">
+            <button class="btn btn-secondary" onclick="setChoco(0)">נקה</button>
+            <button class="btn btn-secondary" onclick="setChoco(3)">חצי (3/6)</button>
+            <button class="btn btn-secondary" onclick="setChoco(6)">שלם (6/6)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="explain-callout">
+        <div class="term-badge">
+          <strong style="color:var(--primary);">מוֹנֶה (למעלה):</strong> כמה חלקים לקחנו או צבענו.
+        </div>
+        <div class="frac frac-lg">
+          <span class="num" style="color:var(--primary);">מונה</span>
+          <span class="den" style="color:#b45309;">מכנה</span>
+        </div>
+        <div class="term-badge">
+          <strong style="color:#b45309;">מְכַנֶּה (למטה):</strong> לכמה חלקים שווים חולק השלם.
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStep(2)">המשך לחידון התמונות ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Quiz -->
+    <section id="step2" class="panel">
+      <h2 class="section-title">חידון תמונות</h2>
+      <p class="section-subtitle">בכל שאלה התבונן בתמונה ובחר את השבר שמתאר את החלק הצבוע מתוך השלם.</p>
+
+      <div class="quiz-card" id="quizArea">
+        <div class="quiz-meta">
+          <span id="quizCounter">שאלה 1 מתוך 6</span>
+          <span id="quizScoreText">נכונות: 0</span>
+        </div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="svg-box" id="quizSvg"></div>
+        <div class="options-grid" id="quizOptions"></div>
+        <div class="feedback-box" id="quizFeedback"></div>
+        <div class="controls-row" style="margin-top:12px;">
+          <button class="btn btn-primary hidden" id="nextQuizBtn" onclick="nextQuizQuestion()">לשאלה הבאה ←</button>
+        </div>
+      </div>
+
+      <div class="quiz-card hidden" id="quizDoneArea">
+        <h3 style="font-size:1.5rem; color:var(--success); margin-bottom:8px;">כל הכבוד! סיימת את החידון! 🎉</h3>
+        <p id="quizSummary" style="font-size:1.1rem; margin-bottom:14px;"></p>
+        <div class="controls-row">
+          <button class="btn btn-secondary" onclick="restartQuiz()">שחק שוב</button>
+          <button class="btn btn-primary" onclick="goToStep(3)">עבור לשלב התרגול ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Practice -->
+    <section id="step3" class="panel">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab-btn active" onclick="goToSubStep('a')">3.א מונה ומכנה</button>
+        <button class="sub-tab-btn" onclick="goToSubStep('b')">3.ב הסבר חיבור וחיסור</button>
+        <button class="sub-tab-btn" onclick="goToSubStep('c')">3.ג תרגילים</button>
+      </div>
+
+      <!-- 3.A: Numerator & Denominator variations -->
+      <div id="sub-a" class="sub-panel active">
+        <h2 class="section-title">שלב 3.א: מונה ומכנה</h2>
+        <p class="section-subtitle">בואו נוודא שאנחנו מכירים מצוין את התפקיד של המספר שלמעלה ושל המספר שלמטה.</p>
+        <div id="nmQuizBox" class="quiz-card">
+          <div class="quiz-meta">
+            <span id="nmCounter">שאלה 1 מתוך 5</span>
+          </div>
+          <div class="quiz-question" id="nmQuestion"></div>
+          <div id="nmVisual" style="margin: 10px 0;"></div>
+          <div class="options-grid" id="nmOptions"></div>
+          <div class="feedback-box" id="nmFeedback"></div>
+          <div class="controls-row">
+            <button class="btn btn-primary hidden" id="nmNextBtn" onclick="nextNmQuestion()">הבא ←</button>
+          </div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" onclick="goToStep(2)">→ חזור לחידון</button>
+          <button class="btn btn-primary" onclick="goToSubStep('b')">להסבר על חיבור וחיסור ←</button>
+        </div>
+      </div>
+
+      <!-- 3.B: Add/Sub Explanation -->
+      <div id="sub-b" class="sub-panel">
+        <h2 class="section-title">שלב 3.ב: חיבור וחיסור שברים (עם אותו מכנה)</h2>
+        <p class="section-subtitle">הכלל הכי חשוב: <strong>כשהמכנה זהה, הוא נשאר אותו דבר!</strong> מחברים או מחסרים רק את המונים (המספרים שלמעלה).</p>
+
+        <div class="explain-card">
+          <h3>דוגמה לחיבור שברים (+)</h3>
+          <p>לדני היו <span class="frac"><span class="num">2</span><span class="den">5</span></span> מהעוגה, ונועה נתנה לו עוד <span class="frac"><span class="num">1</span><span class="den">5</span></span>. כמה יש לו יחד?</p>
+          <div class="visual-eq">
+            <div class="eq-part">
+              <div id="exAdd1"></div>
+              <span class="frac"><span class="num">2</span><span class="den">5</span></span>
+            </div>
+            <span class="eq-symbol">+</span>
+            <div class="eq-part">
+              <div id="exAdd2"></div>
+              <span class="frac"><span class="num">1</span><span class="den">5</span></span>
+            </div>
+            <span class="eq-symbol">=</span>
+            <div class="eq-part">
+              <div id="exAdd3"></div>
+              <span class="frac"><span class="num">3</span><span class="den">5</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="explain-card">
+          <h3>דוגמה לחיסור שברים (−)</h3>
+          <p>מתוך <span class="frac"><span class="num">5</span><span class="den">6</span></span> של פיצה, אכלנו <span class="frac"><span class="num">2</span><span class="den">6</span></span>. כמה נשאר?</p>
+          <div class="visual-eq">
+            <div class="eq-part">
+              <div id="exSub1"></div>
+              <span class="frac"><span class="num">5</span><span class="den">6</span></span>
+            </div>
+            <span class="eq-symbol">−</span>
+            <div class="eq-part">
+              <div id="exSub2"></div>
+              <span class="frac"><span class="num">2</span><span class="den">6</span></span>
+            </div>
+            <span class="eq-symbol">=</span>
+            <div class="eq-part">
+              <div id="exSub3"></div>
+              <span class="frac"><span class="num">3</span><span class="den">6</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button class="btn btn-secondary" onclick="goToSubStep('a')">→ חזור למונה ומכנה</button>
+          <button class="btn btn-primary" onclick="goToSubStep('c')">עבור לתרגילים ←</button>
+        </div>
+      </div>
+
+      <!-- 3.C: Exercises (LTR) -->
+      <div id="sub-c" class="sub-panel">
+        <h2 class="section-title">שלב 3.ג: תרגילי חיבור וחיסור</h2>
+        <p class="section-subtitle">כתוב את התשובה (מונה ומכנה) בכל תרגיל ולחץ על "בדוק". התרגילים מוצגים משמאל לימין.</p>
+
+        <div class="exercise-list" id="exerciseList"></div>
+
+        <div class="step-footer">
+          <button class="btn btn-secondary" onclick="goToSubStep('b')">→ חזור להסבר</button>
+          <button class="btn btn-accent" onclick="checkAllExercises()">בדוק את כל התרגילים ✓</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let stars = 0;
+
+    function addStar(amount = 1) {
+      stars += amount;
+      document.getElementById('starCount').textContent = stars;
+    }
+
+    function goToStep(stepNum) {
+      document.querySelectorAll('.panel').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === stepNum);
+      });
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx + 1 === stepNum);
+      });
+      document.getElementById('progressFill').style.width = `${(stepNum / 3) * 100}%`;
+    }
+
+    function goToSubStep(subId) {
+      const ids = ['a', 'b', 'c'];
+      ids.forEach((id, idx) => {
+        document.getElementById('sub-' + id).classList.toggle('active', id === subId);
+        document.querySelectorAll('.sub-tab-btn')[idx].classList.toggle('active', id === subId);
+      });
+    }
+
+    /* SVG Generators */
+    function createCircleFractionSvg(total, filled, size = 150, color = '#fbbf24', stroke = '#d97706', interactiveCallback = null) {
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size / 2 - 8;
+      let paths = '';
+
+      for (let i = 0; i < total; i++) {
+        const startAngle = (i * 2 * Math.PI) / total - Math.PI / 2;
+        const endAngle = ((i + 1) * 2 * Math.PI) / total - Math.PI / 2;
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+        const largeArc = endAngle - startAngle > Math.PI ? 1 : 0;
+        const fill = i < filled ? color : '#f1f5f9';
+        const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+        const clickAttr = interactiveCallback ? `class="clickable-slice" onclick="${interactiveCallback}(${i})"` : '';
+        paths += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" ${clickAttr}></path>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${paths}</svg>`;
+    }
+
+    function createBarFractionSvg(rows, cols, filled, width = 180, height = 110, fillColor = '#5c3317', emptyColor = '#e2d5c8', interactiveCallback = null) {
+      const cellW = (width - 10) / cols;
+      const cellH = (height - 10) / rows;
+      let rects = '';
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = 5 + c * cellW;
+          const y = 5 + r * cellH;
+          const fill = idx < filled ? fillColor : emptyColor;
+          const clickAttr = interactiveCallback ? `class="clickable-slice" onclick="${interactiveCallback}(${idx})"` : '';
+          rects += `<rect x="${x}" y="${y}" width="${cellW - 3}" height="${cellH - 3}" rx="5" fill="${fill}" stroke="#3f230f" stroke-width="2" ${clickAttr}></rect>`;
+          idx++;
+        }
+      }
+      return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${rects}</svg>`;
+    }
+
+    function fracHtml(num, den) {
+      return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+
+    /* Step 1: Interactive Pizza & Chocolate */
+    let pizzaSelected = 3;
+    let chocoSelected = 2;
+
+    function renderLearnPizza() {
+      document.getElementById('learnPizzaSvg').innerHTML =
+        createCircleFractionSvg(8, pizzaSelected, 160, '#fbbf24', '#d97706', 'togglePizzaSlice');
+      document.getElementById('pizzaNum').textContent = pizzaSelected;
+    }
+
+    function togglePizzaSlice(idx) {
+      pizzaSelected = (idx + 1 === pizzaSelected) ? idx : idx + 1;
+      renderLearnPizza();
+    }
+
+    function setPizza(val) {
+      pizzaSelected = val;
+      renderLearnPizza();
+    }
+
+    function renderLearnChoco() {
+      document.getElementById('learnChocoSvg').innerHTML =
+        createBarFractionSvg(2, 3, chocoSelected, 190, 120, '#6b3e26', '#ede0d4', 'toggleChocoCell');
+      document.getElementById('chocoNum').textContent = chocoSelected;
+    }
+
+    function toggleChocoCell(idx) {
+      chocoSelected = (idx + 1 === chocoSelected) ? idx : idx + 1;
+      renderLearnChoco();
+    }
+
+    function setChoco(val) {
+      chocoSelected = val;
+      renderLearnChoco();
+    }
+
+    /* Step 2: Picture Quiz */
+    const quizData = [
+      {
+        q: 'איזה שבר מתאר את החלק הצבוע בפיצה?',
+        svg: () => createCircleFractionSvg(4, 1, 140, '#fbbf24', '#d97706'),
+        options: [[1, 4], [1, 3], [3, 4], [2, 4]],
+        answer: '1/4'
+      },
+      {
+        q: 'איזה שבר מתאר את החלק הצבוע בעיגול?',
+        svg: () => createCircleFractionSvg(6, 2, 140, '#60a5fa', '#2563eb'),
+        options: [[2, 4], [2, 6], [4, 6], [1, 6]],
+        answer: '2/6'
+      },
+      {
+        q: 'איזה שבר מייצג את קוביות השוקולד הכהות?',
+        svg: () => createBarFractionSvg(2, 4, 3, 190, 100, '#5c3317', '#ede0d4'),
+        options: [[3, 8], [5, 8], [3, 5], [1, 8]],
+        answer: '3/8'
+      },
+      {
+        q: 'איזה שבר מתאר את החלק הצבוע במעגל?',
+        svg: () => createCircleFractionSvg(5, 3, 140, '#34d399', '#059669'),
+        options: [[2, 5], [3, 6], [3, 5], [1, 5]],
+        answer: '3/5'
+      },
+      {
+        q: 'איזה שבר מייצג את הריבועים הצבועים?',
+        svg: () => createBarFractionSvg(1, 5, 4, 210, 66, '#f472b6', '#fce7f3'),
+        options: [[1, 5], [4, 5], [4, 6], [2, 5]],
+        answer: '4/5'
+      },
+      {
+        q: 'איזה שבר מתאר את החלק הצבוע בפיצה?',
+        svg: () => createCircleFractionSvg(8, 5, 140, '#fbbf24', '#d97706'),
+        options: [[3, 8], [5, 8], [5, 6], [4, 8]],
+        answer: '5/8'
+      }
+    ];
+
+    let qIdx = 0;
+    let qCorrect = 0;
+    let qAnswered = false;
+
+    function renderQuizQuestion() {
+      const item = quizData[qIdx];
+      qAnswered = false;
+      document.getElementById('quizCounter').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+      document.getElementById('quizScoreText').textContent = `נכונות: ${qCorrect}`;
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizSvg').innerHTML = item.svg();
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizFeedback').className = 'feedback-box';
+      document.getElementById('nextQuizBtn').classList.add('hidden');
+
+      const optsEl = document.getElementById('quizOptions');
+      optsEl.innerHTML = '';
+      item.options.forEach(([n, d]) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = fracHtml(n, d);
+        btn.onclick = () => selectQuizOption(btn, `${n}/${d}`, item.answer);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function selectQuizOption(btn, chosen, correct) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const fb = document.getElementById('quizFeedback');
+      document.querySelectorAll('#quizOptions .option-btn').forEach(b => b.disabled = true);
+
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        fb.textContent = 'מעולה! תשובה נכונה! 🌟';
+        fb.className = 'feedback-box ok';
+        qCorrect++;
+        addStar(1);
+      } else {
+        btn.classList.add('wrong');
+        fb.textContent = `כמעט! התשובה הנכונה היא ${correct}`;
+        fb.className = 'feedback-box err';
+      }
+      document.getElementById('quizScoreText').textContent = `נכונות: ${qCorrect}`;
+      document.getElementById('nextQuizBtn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      qIdx++;
+      if (qIdx < quizData.length) {
+        renderQuizQuestion();
+      } else {
+        document.getElementById('quizArea').classList.add('hidden');
+        document.getElementById('quizDoneArea').classList.remove('hidden');
+        document.getElementById('quizSummary').textContent = `ענית נכון על ${qCorrect} מתוך ${quizData.length} שאלות!`;
+      }
+    }
+
+    function restartQuiz() {
+      qIdx = 0;
+      qCorrect = 0;
+      document.getElementById('quizArea').classList.remove('hidden');
+      document.getElementById('quizDoneArea').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    /* Step 3.A: Numerator & Denominator Variations */
+    const nmQuestions = [
+      {
+        q: 'בשבר שלפניך, מהו הַמּוֹנֶה?',
+        visual: () => `<div style="font-size:1.8rem;">${fracHtml(3, 7)}</div>`,
+        options: ['3', '7', '10', '4'],
+        answer: '3',
+        explain: 'המונה נמצא למעלה – כאן זה 3.'
+      },
+      {
+        q: 'בשבר שלפניך, מהו הַמְּכַנֶּה?',
+        visual: () => `<div style="font-size:1.8rem;">${fracHtml(5, 9)}</div>`,
+        options: ['5', '9', '4', '14'],
+        answer: '9',
+        explain: 'המכנה נמצא למטה – כאן זה 9.'
+      },
+      {
+        q: 'איזה מספר בשבר אומר לנו לכמה חלקים שווים חולק השלם?',
+        visual: () => '',
+        options: ['המכנה (למטה)', 'המונה (למעלה)'],
+        answer: 'המכנה (למטה)',
+        explain: 'המכנה מראה את סך כל החלקים השווים בשלם.'
+      },
+      {
+        q: 'חילקנו עוגה ל-8 פרוסות שוות ואכלנו 3 פרוסות. איזה שבר מתאר מה שאכלנו?',
+        visual: () => '',
+        options: [fracHtml(3, 8), fracHtml(8, 3), fracHtml(5, 8)],
+        rawValues: ['3/8', '8/3', '5/8'],
+        answer: '3/8',
+        explain: '3 חלקים שאכלנו (מונה) מתוך 8 חלקים בסך הכול (מכנה).'
+      },
+      {
+        q: 'אם המונה הוא 2 והמכנה הוא 5, מהו השבר?',
+        visual: () => '',
+        options: [fracHtml(5, 2), fracHtml(2, 5), fracHtml(2, 7)],
+        rawValues: ['5/2', '2/5', '2/7'],
+        answer: '2/5',
+        explain: 'המונה (2) למעלה והמכנה (5) למטה.'
+      }
+    ];
+
+    let nmIdx = 0;
+    let nmDone = false;
+
+    function renderNmQuestion() {
+      const item = nmQuestions[nmIdx];
+      nmDone = false;
+      document.getElementById('nmCounter').textContent = `שאלה ${nmIdx + 1} מתוך ${nmQuestions.length}`;
+      document.getElementById('nmQuestion').textContent = item.q;
+      document.getElementById('nmVisual').innerHTML = item.visual();
+      document.getElementById('nmFeedback').textContent = '';
+      document.getElementById('nmFeedback').className = 'feedback-box';
+      document.getElementById('nmNextBtn').classList.add('hidden');
+
+      const optsEl = document.getElementById('nmOptions');
+      optsEl.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const val = item.rawValues ? item.rawValues[i] : opt;
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = opt;
+        btn.onclick = () => checkNm(btn, val, item.answer, item.explain);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function checkNm(btn, chosen, correct, explain) {
+      if (nmDone) return;
+      nmDone = true;
+      const fb = document.getElementById('nmFeedback');
+      document.querySelectorAll('#nmOptions .option-btn').forEach(b => b.disabled = true);
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        fb.textContent = `נכון מאוד! ${explain}`;
+        fb.className = 'feedback-box ok';
+        addStar(1);
+      } else {
+        btn.classList.add('wrong');
+        fb.textContent = `לא נורא! ${explain}`;
+        fb.className = 'feedback-box err';
+      }
+      if (nmIdx < nmQuestions.length - 1) {
+        document.getElementById('nmNextBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('nmNextBtn').textContent = 'התחל שוב ↺';
+        document.getElementById('nmNextBtn').classList.remove('hidden');
+      }
+    }
+
+    function nextNmQuestion() {
+      nmIdx = (nmIdx + 1) % nmQuestions.length;
+      document.getElementById('nmNextBtn').textContent = 'הבא ←';
+      renderNmQuestion();
+    }
+
+    /* Step 3.B: Visual Add/Sub examples */
+    function renderAddSubExamples() {
+      document.getElementById('exAdd1').innerHTML = createCircleFractionSvg(5, 2, 80, '#60a5fa', '#2563eb');
+      document.getElementById('exAdd2').innerHTML = createCircleFractionSvg(5, 1, 80, '#34d399', '#059669');
+      document.getElementById('exAdd3').innerHTML = createCircleFractionSvg(5, 3, 80, '#4f46e5', '#312e81');
+
+      document.getElementById('exSub1').innerHTML = createCircleFractionSvg(6, 5, 80, '#fbbf24', '#d97706');
+      document.getElementById('exSub2').innerHTML = createCircleFractionSvg(6, 2, 80, '#f87171', '#b91c1c');
+      document.getElementById('exSub3').innerHTML = createCircleFractionSvg(6, 3, 80, '#fbbf24', '#d97706');
+    }
+
+    /* Step 3.C: LTR Exercises */
+    const exercises = [
+      { n1: 1, d: 4, op: '+', n2: 2, ansN: 3, ansD: 4 },
+      { n1: 2, d: 5, op: '+', n2: 1, ansN: 3, ansD: 5 },
+      { n1: 5, d: 6, op: '−', n2: 2, ansN: 3, ansD: 6 },
+      { n1: 4, d: 7, op: '−', n2: 1, ansN: 3, ansD: 7 },
+      { n1: 3, d: 8, op: '+', n2: 4, ansN: 7, ansD: 8 },
+      { n1: 7, d: 9, op: '−', n2: 3, ansN: 4, ansD: 9 }
+    ];
+
+    function renderExercises() {
+      const container = document.getElementById('exerciseList');
+      container.innerHTML = '';
+      exercises.forEach((ex, i) => {
+        const div = document.createElement('div');
+        div.className = 'exercise-item';
+        div.innerHTML = `
+          <div class="exercise-eq">
+            ${fracHtml(ex.n1, ex.d)}
+            <span>${ex.op}</span>
+            ${fracHtml(ex.n2, ex.d)}
+            <span>=</span>
+            <span class="frac">
+              <span class="num"><input type="number" class="ans-input" id="exN-${i}" aria-label="מונה" /></span>
+              <span class="den"><input type="number" class="ans-input" id="exD-${i}" aria-label="מכנה" /></span>
+            </span>
+          </div>
+          <div class="controls-row" style="margin-top:0;">
+            <button class="btn btn-secondary" style="padding:5px 12px; font-size:0.85rem;" onclick="checkExercise(${i})">בדוק</button>
+          </div>
+          <div class="ex-status" id="exStatus-${i}"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function checkExercise(i) {
+      const ex = exercises[i];
+      const nVal = parseInt(document.getElementById(`exN-${i}`).value, 10);
+      const dVal = parseInt(document.getElementById(`exD-${i}`).value, 10);
+      const status = document.getElementById(`exStatus-${i}`);
+      if (nVal === ex.ansN && dVal === ex.ansD) {
+        if (!status.dataset.solved) {
+          addStar(1);
+          status.dataset.solved = '1';
+        }
+        status.textContent = 'מעולה! תשובה נכונה ✓';
+        status.className = 'ex-status ok';
+      } else {
+        status.textContent = `נסה שוב (רמז: המכנה נשאר ${ex.d})`;
+        status.className = 'ex-status err';
+      }
+    }
+
+    function checkAllExercises() {
+      exercises.forEach((_, i) => checkExercise(i));
+    }
+
+    /* Initialize */
+    renderLearnPizza();
+    renderLearnChoco();
+    renderQuizQuestion();
+    renderNmQuestion();
+    renderAddSubExamples();
+    renderExercises();
+  </script>
+</body>
+</html>
