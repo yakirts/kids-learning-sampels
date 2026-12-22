@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הרפתקת השברים | לומדים ונהנים</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --pizza-crust: #d97706;
+      --pizza-cheese: #fbbf24;
+      --pizza-empty: #f1f5f9;
+      --choco-dark: #5c3317;
+      --choco-light: #e2d5c8;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 10px 12px 24px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Compact Header & Progress */
+    .top-bar {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 8px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .score-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: linear-gradient(90deg, var(--primary), #818cf8, var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Main Panel */
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    /* Fraction Display */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 3px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .frac .num {
+      border-bottom: 2.5px solid currentColor;
+      padding: 0 6px 2px;
+      min-width: 1.4em;
+      text-align: center;
+    }
+
+    .frac .den {
+      padding: 2px 6px 0;
+      min-width: 1.4em;
+      text-align: center;
+    }
+
+    .frac-lg {
+      font-size: 1.7rem;
+    }
+
+    /* Step 1: Interactive Learn */
+    .learn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .interactive-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .interactive-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .svg-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px auto;
+      max-width: 100%;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .clickable-slice {
+      cursor: pointer;
+      transition: transform 0.15s ease, fill 0.15s ease;
+    }
+
+    .clickable-slice:hover {
+      opacity: 0.88;
+    }
+
+    .explain-callout {
+      background: #eef2ff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .term-badge {
+      background: #fff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Step 2: Quiz */
+    .quiz-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .quiz-question {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    .feedback-box.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback-box.err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Step 3: Sub-tabs & Practice */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-tab-btn.active {
+      background: #eef2ff;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .sub-panel {
+      display: none;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .sub-panel.active {
+      display: block;
+    }
+
+    .explain-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .explain-card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .explain-card p {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      overflow-wrap: break-word;
+    }
+
+    .visual-eq {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .eq-part {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .eq-part svg {
+      max-width: 84px;
+      width: 100%;
+      height: auto;
+    }
+
+    .eq-symbol {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* LTR Math Exercises */
+    .exercise-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .exercise-item {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .exercise-eq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.25rem;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+
+    .ans-input {
+      width: 48px;
+      height: 36px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      direction: ltr;
+    }
+
+    .ans-input:focus {
+      border-color: var(--primary);
+    }
+
+    .ex-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .ex-status.ok { color: var(--success); }
+    .ex-status.err { color: var(--danger); }
+
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .brand h1 { font-size: 1rem; }
+      .tab-btn { font-size: 0.82rem; padding: 5px 4px; }
+      .sub-tab-btn { font-size: 0.8rem; padding: 5px 4px; }
+      .panel { padding: 12px; }
+      .eq-part svg { max-width: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Compact Top Bar -->
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <span style="font-size:1.3rem;">🍕</span>
+          <h1>הרפתקת השברים</h1>
+        </div>
+        <div class="score-pill">⭐ <span id="starCount">0</span> כוכבים</div>
+      </div>
+      <nav class="nav-tabs" aria-label="שלבי הלמידה">
+        <button class="tab-btn active" onclick="goToStep(1)">1. לומדים</button>
+        <button class="tab-btn" onclick="goToStep(2)">2. חידון תמונות</button>
+        <button class="tab-btn" onclick="goToStep(3)">3. תרגול</button>
+      </nav>
+      <div class="progress-wrap" aria-label="התקדמות">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <!-- STEP 1: Learn -->
+    <section id="step1" class="panel active">
+      <h2 class="section-title">מהו שבר?</h2>
+      <p class="section-subtitle">שבר מתאר <strong>חלק מתוך שלם</strong>. לחץ על הפרוסות של הפיצה ועל קוביות השוקולד וראה איך השבר משתנה!</p>
+
+      <div class="learn-grid">
+        <!-- Pizza -->
+        <div class="interactive-card">
+          <h3>פיצה (8 פרוסות שוות)</h3>
+          <div class="svg-box" id="learnPizzaSvg"></div>
+          <div>
+            החלק הצבוע:
+            <span class="frac frac-lg" style="color:var(--primary-dark);">
+              <span class="num" id="pizzaNum">3</span>
+              <span class="den">8</span>
+            </span>
+          </div>
+          <div class="controls-row">
+            <button class="btn btn-secondary" onclick="setPizza(0)">נקה</button>
+            <button class="btn btn-secondary" onclick="setPizza(4)">חצי (4/8)</button>
+            <button class="btn btn-secondary" onclick="setPizza(8)">שלם (8/8)</button>
+          </div>
+        </div>
+
+        <!-- Chocolate -->
+        <div class="interactive-card">
+          <h3>חפיסת שוקולד (6 קוביות שוות)</h3>
+          <div class="svg-box" id="learnChocoSvg"></div>
+          <div>
+            החלק הצבוע:
+            <span class="frac frac-lg" style="color:#5c3317;">
+              <span class="num" id="chocoNum">2</span>
+              <span class="den">6</span>
+            </span>
+          </div>
+          <div class="controls-row">
+            <button class="btn btn-secondary" onclick="setChoco(0)">נקה</button>
+            <button class="btn btn-secondary" onclick="setChoco(3)">חצי (3/6)</button>
+            <button class="btn btn-secondary" onclick="setChoco(6)">שלם (6/6)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="explain-callout">
+        <div class="term-badge">
+          <strong style="color:var(--primary);">מוֹנֶה (למעלה):</strong> כמה חלקים לקחנו או צבענו.
+        </div>
+        <div class="frac frac-lg">
+          <span class="num" style="color:var(--primary);">מונה</span>
+          <span class="den" style="color:#b45309;">מכנה</span>
+        </div>
+        <div class="term-badge">
+          <strong style="color:#b45309;">מְכַנֶּה (למטה):</strong> לכמה חלקים שווים חולק השלם.
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStep(2)">המשך לחידון התמונות ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Quiz -->
+    <section id="step2" class="panel">
+      <h2 class="section-title">חידון תמונות</h2>
+      <p class="section-subtitle">בכל שאלה התבונן בתמונה ובחר את השבר שמתאר את החלק הצבוע מתוך השלם.</p>
+
+      <div class="quiz-card" id="quizArea">
+        <div class="quiz-meta">
+          <span id="quizCounter">שאלה 1 מתוך 6</span>
+          <span id="quizScoreText">נכונות: 0</span>
+        </div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="svg-box" id="quizSvg"></div>
+        <div class="options-grid" id="quizOptions"></div>
+        <div class="feedback-box" id="quizFeedback"></div>
+        <div class="controls-row" style="margin-top:12px;">
+          <button class="btn btn-primary hidden" id="nextQuizBtn" onclick="nextQuizQuestion()">לשאלה הבאה ←</button>
+        </div>
+      </div>
+
+      <div class="quiz-card hidden" id="quizDoneArea">
+        <h3 style="font-size:1.5rem; color:var(--success); margin-bottom:8px;">כל הכבוד! סיימת את החידון! 🎉</h3>
+        <p id="quizSummary" style="font-size:1.1rem; margin-bottom:14px;"></p>
+        <div class="controls-row">
+          <button class="btn btn-secondary" onclick="restartQuiz()">שחק שוב</button>
+          <button class="btn btn-primary" onclick="goToStep(3)">עבור לשלב התרגול ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Practice -->
+    <section id="step3" class="panel">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab-btn active" onclick="goToSubStep('a')">3.א מונה ומכנה</button>
+        <button class="sub-tab-btn" onclick="goToSubStep('b')">3.ב הסבר חיבור וחיסור</button>
+        <button class="sub-tab-btn" onclick="goToSubStep('c')">3.ג תרגילים</button>
+      </div>
+
+      <!-- 3.A: Numerator & Denominator variations -->
+      <div id="sub-a" class="sub-panel active">
+        <h2 class="section-title">שלב 3.א: מונה ומכנה</h2>
+        <p class="section-subtitle">בואו נוודא שאנחנו מכירים מצוין את התפקיד של המספר שלמעלה ושל המספר שלמטה.</p>
+        <div id="nmQuizBox" class="quiz-card">
+          <div class="quiz-meta">
+            <span id="nmCounter">שאלה 1 מתוך 5</span>
+          </div>
+          <div class="quiz-question" id="nmQuestion"></div>
+          <div id="nmVisual" style="margin: 10px 0;"></div>
+          <div class="options-grid" id="nmOptions"></div>
+          <div class="feedback-box" id="nmFeedback"></div>
+          <div class="controls-row">
+            <button class="btn btn-primary hidden" id="nmNextBtn" onclick="nextNmQuestion()">הבא ←</button>
+          </div>
+        </div>
+        <div class="step-footer">
+          <button class="btn btn-secondary" onclick="goToStep(2)">→ חזור לחידון</button>
+          <button class="btn btn-primary" onclick="goToSubStep('b')">להסבר על חיבור וחיסור ←</button>
+        </div>
+      </div>
+
+      <!-- 3.B: Add/Sub Explanation -->
+      <div id="sub-b" class="sub-panel">
+        <h2 class="section-title">שלב 3.ב: חיבור וחיסור שברים (עם אותו מכנה)</h2>
+        <p class="section-subtitle">הכלל הכי חשוב: <strong>כשהמכנה זהה, הוא נשאר אותו דבר!</strong> מחברים או מחסרים רק את המונים (המספרים שלמעלה).</p>
+
+        <div class="explain-card">
+          <h3>דוגמה לחיבור שברים (+)</h3>
+          <p>לדני היו <span class="frac"><span class="num">2</span><span class="den">5</span></span> מהעוגה, ונועה נתנה לו עוד <span class="frac"><span class="num">1</span><span class="den">5</span></span>. כמה יש לו יחד?</p>
+          <div class="visual-eq">
+            <div class="eq-part">
+              <div id="exAdd1"></div>
+              <span class="frac"><span class="num">2</span><span class="den">5</span></span>
+            </div>
+            <span class="eq-symbol">+</span>
+            <div class="eq-part">
+              <div id="exAdd2"></div>
+              <span class="frac"><span class="num">1</span><span class="den">5</span></span>
+            </div>
+            <span class="eq-symbol">=</span>
+            <div class="eq-part">
+              <div id="exAdd3"></div>
+              <span class="frac"><span class="num">3</span><span class="den">5</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="explain-card">
+          <h3>דוגמה לחיסור שברים (−)</h3>
+          <p>מתוך <span class="frac"><span class="num">5</span><span class="den">6</span></span> של פיצה, אכלנו <span class="frac"><span class="num">2</span><span class="den">6</span></span>. כמה נשאר?</p>
+          <div class="visual-eq">
+            <div class="eq-part">
+              <div id="exSub1"></div>
+              <span class="frac"><span class="num">5</span><span class="den">6</span></span>
+            </div>
+            <span class="eq-symbol">−</span>
+            <div class="eq-part">
+              <div id="exSub2"></div>
+              <span class="frac"><span class="num">2</span><span class="den">6</span></span>
+            </div>
+            <span class="eq-symbol">=</span>
+            <div class="eq-part">
+      
