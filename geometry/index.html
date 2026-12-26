@@ -127,7 +127,7 @@
 
     .svg-box svg {
       width: 100%;
-      max-width: 380px;
+      max-width: 340px;
       height: auto;
     }
 
@@ -164,6 +164,21 @@
       font-size: 0.95rem;
     }
 
+    .progress-bar-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
     .question {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -173,8 +188,15 @@
     }
 
     .question h3 {
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.75rem;
       font-size: 1.05rem;
+    }
+
+    .q-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      align-items: center;
     }
 
     .options {
@@ -236,7 +258,7 @@
 <body>
   <header>
     <h1>מושגי יסוד בגיאומטריה</h1>
-    <p>סיכום אינטראקטיבי של הלוח: ישרים וצלעות מאונכות, ישרים מקבילים, אלכסון ותרגול על מרובע ABCD</p>
+    <p>סיכום אינטראקטיבי של הלוח: ישרים וצלעות מאונכות, ישרים מקבילים, אלכסון ו-25 שאלות תרגול עם איורים</p>
   </header>
 
   <main>
@@ -245,7 +267,7 @@
       <button data-target="sec-para">מקבילים</button>
       <button data-target="sec-diag">אלכסון</button>
       <button data-target="sec-abcd">תרגול ABCD</button>
-      <button data-target="sec-quiz">חידון הבנה</button>
+      <button data-target="sec-quiz">חידון הבנה (25)</button>
     </nav>
 
     <section id="sec-perp" class="card">
@@ -332,17 +354,20 @@
     </section>
 
     <section id="sec-quiz" class="card">
-      <h2>5. חידון הבנה</h2>
+      <h2>5. חידון הבנה (25 שאלות)</h2>
+      <div class="progress-bar-wrap" aria-label="התקדמות בחידון">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
       <div id="quiz-container"></div>
       <div class="score-banner">
-        <span id="score-text">ציון: 0 / 5</span>
+        <span id="score-text">ציון: 0 / 25</span>
+        <span id="answered-text">נענו: 0 / 25</span>
         <button class="btn" onclick="resetQuiz()">אפס חידון</button>
       </div>
     </section>
   </main>
 
   <script>
-    // ניווט בין כרטיסיות (גלילה חלקה)
     document.querySelectorAll('.nav-pills button').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-pills button').forEach((b) => b.classList.remove('active'));
@@ -379,54 +404,58 @@
       document.getElementById('diag-2').style.opacity = op;
     }
 
+    const svgs = {
+      perpLines: `<svg viewBox="0 0 260 150"><line x1="30" y1="110" x2="230" y2="110" stroke="#162032" stroke-width="3"/><line x1="130" y1="20" x2="130" y2="110" stroke="#1d4ed8" stroke-width="3"/><polyline points="130,94 146,94 146,110" fill="none" stroke="#dc2626" stroke-width="2.2"/></svg>`,
+      paraLines: `<svg viewBox="0 0 260 150"><line x1="30" y1="50" x2="230" y2="50" stroke="#0f766e" stroke-width="3"/><line x1="30" y1="100" x2="230" y2="100" stroke="#0f766e" stroke-width="3"/></svg>`,
+      diagQuad: `<svg viewBox="0 0 260 150"><polygon points="65,30 195,30 215,120 45,120" fill="#f1f5f9" stroke="#162032" stroke-width="2.5"/><line x1="65" y1="30" x2="215" y2="120" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/><line x1="195" y1="30" x2="45" y2="120" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/></svg>`,
+      trapRight: `<svg viewBox="0 0 260 150"><polygon points="85,30 195,30 195,120 55,120" fill="#eff6ff" stroke="#162032" stroke-width="2.5"/><polyline points="181,30 181,44 195,44" fill="none" stroke="#dc2626" stroke-width="2"/><polyline points="181,120 181,106 195,106" fill="none" stroke="#dc2626" stroke-width="2"/><text x="74" y="24" font-size="14" font-weight="700">A</text><text x="200" y="24" font-size="14" font-weight="700">B</text><text x="40" y="132" font-size="14" font-weight="700">C</text><text x="200" y="132" font-size="14" font-weight="700">D</text></svg>`,
+      square: `<svg viewBox="0 0 260 150"><rect x="85" y="28" width="90" height="90" fill="#eff6ff" stroke="#162032" stroke-width="2.5"/><polyline points="85,42 99,42 99,28" fill="none" stroke="#dc2626" stroke-width="2"/><polyline points="161,28 161,42 175,42" fill="none" stroke="#dc2626" stroke-width="2"/><polyline points="175,104 161,104 161,118" fill="none" stroke="#dc2626" stroke-width="2"/><polyline points="99,118 99,104 85,104" fill="none" stroke="#dc2626" stroke-width="2"/><text x="71" y="24" font-size="13" font-weight="700">A</text><text x="179" y="24" font-size="13" font-weight="700">B</text><text x="179" y="130" font-size="13" font-weight="700">C</text><text x="71" y="130" font-size="13" font-weight="700">D</text></svg>`,
+      squareDiag: `<svg viewBox="0 0 260 150"><rect x="85" y="28" width="90" height="90" fill="#eff6ff" stroke="#162032" stroke-width="2.5"/><line x1="85" y1="28" x2="175" y2="118" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/><line x1="175" y1="28" x2="85" y2="118" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/><polyline points="130,63 140,73 130,83" fill="none" stroke="#dc2626" stroke-width="1.8"/></svg>`,
+      rect: `<svg viewBox="0 0 260 150"><rect x="45" y="38" width="170" height="74" fill="#f0fdf4" stroke="#162032" stroke-width="2.5"/><polyline points="45,52 59,52 59,38" fill="none" stroke="#dc2626" stroke-width="2"/><polyline points="201,38 201,52 215,52" fill="none" stroke="#dc2626" stroke-width="2"/><polyline points="215,98 201,98 201,112" fill="none" stroke="#dc2626" stroke-width="2"/><polyline points="59,112 59,98 45,98" fill="none" stroke="#dc2626" stroke-width="2"/><text x="32" y="34" font-size="13" font-weight="700">A</text><text x="219" y="34" font-size="13" font-weight="700">B</text><text x="219" y="124" font-size="13" font-weight="700">C</text><text x="32" y="124" font-size="13" font-weight="700">D</text></svg>`,
+      parallelogram: `<svg viewBox="0 0 260 150"><polygon points="75,35 215,35 185,115 45,115" fill="#fefce8" stroke="#162032" stroke-width="2.5"/><text x="63" y="29" font-size="13" font-weight="700">A</text><text x="219" y="29" font-size="13" font-weight="700">B</text><text x="189" y="128" font-size="13" font-weight="700">C</text><text x="33" y="128" font-size="13" font-weight="700">D</text></svg>`,
+      rhombus: `<svg viewBox="0 0 260 150"><polygon points="130,18 205,75 130,132 55,75" fill="#fdf2f8" stroke="#162032" stroke-width="2.5"/><line x1="130" y1="18" x2="130" y2="132" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/><line x1="55" y1="75" x2="205" y2="75" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/><polyline points="130,63 142,63 142,75" fill="none" stroke="#dc2626" stroke-width="2"/></svg>`,
+      trapIso: `<svg viewBox="0 0 260 150"><polygon points="85,35 175,35 215,115 45,115" fill="#f0f9ff" stroke="#162032" stroke-width="2.5"/><text x="74" y="28" font-size="13" font-weight="700">A</text><text x="179" y="28" font-size="13" font-weight="700">B</text><text x="219" y="126" font-size="13" font-weight="700">C</text><text x="32" y="126" font-size="13" font-weight="700">D</text></svg>`,
+      triRight: `<svg viewBox="0 0 260 150"><polygon points="65,30 65,120 195,120" fill="#ecfeff" stroke="#162032" stroke-width="2.5"/><polyline points="65,104 81,104 81,120" fill="none" stroke="#dc2626" stroke-width="2.2"/><text x="52" y="26" font-size="13" font-weight="700">A</text><text x="50" y="132" font-size="13" font-weight="700">B</text><text x="200" y="132" font-size="13" font-weight="700">C</text></svg>`,
+      kite: `<svg viewBox="0 0 260 150"><polygon points="130,15 185,60 130,135 75,60" fill="#f5f3ff" stroke="#162032" stroke-width="2.5"/><line x1="130" y1="15" x2="130" y2="135" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/><line x1="75" y1="60" x2="185" y2="60" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/><polyline points="130,48 142,48 142,60" fill="none" stroke="#dc2626" stroke-width="2"/></svg>`,
+      pentagon: `<svg viewBox="0 0 260 150"><polygon points="130,20 195,62 170,126 90,126 65,62" fill="#f8fafc" stroke="#162032" stroke-width="2.5"/><line x1="130" y1="20" x2="90" y2="126" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="130" y1="20" x2="170" y2="126" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4 4"/></svg>`,
+      hexagon: `<svg viewBox="0 0 260 150"><polygon points="90,25 170,25 210,75 170,125 90,125 50,75" fill="#f1f5f9" stroke="#162032" stroke-width="2.5"/></svg>`
+    };
+
     const questions = [
-      {
-        q: 'מה מאפיין ישרים מאונכים?',
-        options: [
-          'הם לא נפגשים לעולם',
-          'הם נחתכים ויוצרים זווית ישרה (90°)',
-          'הם מחברים שני קודקודים שאינם סמוכים'
-        ],
-        correct: 1,
-        explain: 'ישרים מאונכים נחתכים כך שבנקודת המפגש נוצרת זווית של 90°.'
-      },
-      {
-        q: 'מהי ההגדרה הנכונה לישרים מקבילים?',
-        options: [
-          'ישרים שיוצרים זווית ישרה',
-          'ישרים שלא ייפגשו לעולם',
-          'קטעים שיוצאים מאותו קודקוד'
-        ],
-        correct: 1,
-        explain: 'ישרים מקבילים שומרים על מרחק קבוע ולא נפגשים לעולם.'
-      },
-      {
-        q: 'מהו אלכסון במצולע?',
-        options: [
-          'קטע המחבר שני קודקודים שאינם על אותה צלע',
-          'צלע שיוצרת זווית 90° עם הבסיס',
-          'היקף המצולע'
-        ],
-        correct: 0,
-        explain: 'אלכסון מחבר קודקודים שאינם סמוכים.'
-      },
-      {
-        q: 'במרובע ABCD מהלוח: AB ⊥ BD וגם CD ⊥ BD. מה נכון לומר על AB ו-CD?',
-        options: [
-          'הן מקבילות זו לזו',
-          'הן נפגשות בנקודה D',
-          'אין קשר ביניהן'
-        ],
-        correct: 0,
-        explain: 'שתי צלעות המאונכות לאותה צלע מקבילות זו לזו.'
-      },
-      {
-        q: 'כמה אלכסונים יש למרובע?',
-        options: ['1', '2', '4'],
-        correct: 1,
-        explain: 'לכל מרובע יש 2 אלכסונים המחברים את זוגות הקודקודים הנגדיים.'
-      }
+      { q: 'מה מאפיין ישרים מאונכים?', svg: svgs.perpLines, options: ['הם לא נפגשים לעולם', 'הם נחתכים ויוצרים זווית ישרה (90°)', 'הם מחברים שני קודקודים שאינם סמוכים'], correct: 1, explain: 'ישרים מאונכים נחתכים בזווית ישרה של 90°.' },
+      { q: 'מהי ההגדרה הנכונה לישרים מקבילים?', svg: svgs.paraLines, options: ['ישרים שיוצרים זווית ישרה', 'ישרים שלא ייפגשו לעולם', 'קטעים שיוצאים מאותו קודקוד'], correct: 1, explain: 'ישרים מקבילים שומרים על מרחק קבוע ולא נפגשים לעולם.' },
+      { q: 'מהו אלכסון במצולע?', svg: svgs.diagQuad, options: ['קטע המחבר שני קודקודים שאינם על אותה צלע', 'צלע שיוצרת זווית 90° עם הבסיס', 'היקף המצולע'], correct: 0, explain: 'אלכסון מחבר קודקודים שאינם סמוכים.' },
+      { q: 'במרובע ABCD מהלוח: AB ⊥ BD וגם CD ⊥ BD. מה נכון על AB ו-CD?', svg: svgs.trapRight, options: ['הן מקבילות זו לזו', 'הן נפגשות בנקודה D', 'הן מאונכות זו לזו'], correct: 0, explain: 'שתי צלעות המאונכות לאותה צלע מקבילות זו לזו.' },
+      { q: 'כמה אלכסונים יש למרובע?', svg: svgs.diagQuad, options: ['1', '2', '4'], correct: 1, explain: 'לכל מרובע יש בדיוק 2 אלכסונים.' },
+      { q: 'כמה זוגות של צלעות מקבילות יש בריבוע ABCD?', svg: svgs.square, options: ['1', '2', '4'], correct: 1, explain: 'AB || CD ו-AD || BC — שני זוגות מקבילים.' },
+      { q: 'בריבוע ABCD, איזה יחס מתקיים בין הצלעות הסמוכות AB ו-BC?', svg: svgs.square, options: ['מקבילות', 'מאונכות', 'אינן נפגשות'], correct: 1, explain: 'כל זווית בריבוע היא 90°, לכן הצלעות הסמוכות מאונכות.' },
+      { q: 'מה נכון לגבי אלכסוני הריבוע?', svg: svgs.squareDiag, options: ['הם מקבילים זה לזה', 'הם מאונכים זה לזה', 'אין להם נקודת חיתוך'], correct: 1, explain: 'אלכסוני הריבוע נחתכים בזווית ישרה (90°).' },
+      { q: 'במלבן ABCD, איזו צלע מקבילה לצלע AB?', svg: svgs.rect, options: ['BC', 'DC', 'AC'], correct: 1, explain: 'הצלעות הנגדיות במלבן מקבילות.' },
+      { q: 'כמה זוגות של צלעות מאונכות יש במלבן?', svg: svgs.rect, options: ['2', '4', '1'], correct: 1, explain: 'יש 4 פינות ישרות, בכל פינה זוג צלעות מאונכות.' },
+      { q: 'במקבילית ABCD, מה נכון לגבי הצלעות AD ו-BC?', svg: svgs.parallelogram, options: ['מקבילות זו לזו', 'מאונכות זו לזו', 'יוצרות זווית 90°'], correct: 0, explain: 'במקבילית כל זוג צלעות נגדיות מקביל.' },
+      { q: 'האם במקבילית כללית חייבות להיות צלעות מאונכות?', svg: svgs.parallelogram, options: ['כן, תמיד', 'לא, רק במקרים מיוחדים כמו מלבן או ריבוע', 'רק אם יש לה 3 צלעות'], correct: 1, explain: 'במקבילית כללית הזוויות אינן חייבות להיות 90°.' },
+      { q: 'במעוין, כיצד נחתכים האלכסונים?', svg: svgs.rhombus, options: ['בזווית ישרה (מאונכים)', 'הם מקבילים', 'אינם נחתכים'], correct: 0, explain: 'אלכסוני המעוין מאונכים זה לזה.' },
+      { q: 'כמה זוגות של צלעות מקבילות יש בטרפז שווה-שוקיים ABCD?', svg: svgs.trapIso, options: ['0', '1', '2'], correct: 1, explain: 'לטרפז יש זוג אחד בלבד של צלעות מקבילות (הבסיסים).' },
+      { q: 'בטרפז שווה-שוקיים ABCD, האם השוקיים AD ו-BC מקבילות?', svg: svgs.trapIso, options: ['כן', 'לא, המשכיהן ייפגשו', 'הן מאונכות'], correct: 1, explain: 'רק הבסיסים מקבילים בטרפז.' },
+      { q: 'במשולש ישר-זווית ABC, אילו צלעות מאונכות?', svg: svgs.triRight, options: ['AB ו-BC', 'AB ו-AC', 'AC ו-BC'], correct: 0, explain: 'הזווית הישרה נמצאת בקודקוד B.' },
+      { q: 'כמה אלכסונים יש במשולש ABC?', svg: svgs.triRight, options: ['0', '1', '3'], correct: 0, explain: 'במשולש כל שני קודקודים נמצאים על אותה צלע, לכן אין אלכסונים.' },
+      { q: 'מה נכון לגבי אלכסוני הדלתון?', svg: svgs.kite, options: ['הם מאונכים זה לזה', 'הם מקבילים זה לזה', 'אינם נחתכים'], correct: 0, explain: 'אלכסוני הדלתון נחתכים בזווית ישרה.' },
+      { q: 'במחומש (5 צלעות), כמה אלכסונים יוצאים מקודקוד אחד?', svg: svgs.pentagon, options: ['2', '3', '4'], correct: 0, explain: 'מקודקוד אחד ניתן לחבר ל-5-3 = 2 קודקודים שאינם סמוכים.' },
+      { q: 'כמה אלכסונים יש בסך הכל במחומש?', svg: svgs.pentagon, options: ['5', '4', '10'], correct: 0, explain: 'במחומש יש 5×(5−3)÷2 = 5 אלכסונים.' },
+      { q: 'במשושה (6 צלעות), כמה אלכסונים יוצאים מקודקוד אחד?', svg: svgs.hexagon, options: ['3', '4', '5'], correct: 0, explain: '6−3 = 3 אלכסונים יוצאים מכל קודקוד.' },
+      { q: 'במשושה משוכלל, כמה זוגות של צלעות מקבילות יש?', svg: svgs.hexagon, options: ['2', '3', '6'], correct: 1, explain: 'לכל צלע יש צלע נגדית מקבילה, בסך הכל 3 זוגות.' },
+      { q: 'בטרפז ישר-זווית ABCD, כמה זוויות ישרות יש?', svg: svgs.trapRight, options: ['1', '2', '4'], correct: 1, explain: 'בטרפז ישר-זווית יש 2 זוויות ישרות (B ו-D בסרטוט).' },
+      { q: 'בטרפז ישר-זווית ABCD, האם AC הוא אלכסון?', svg: svgs.trapRight, options: ['כן, כי A ו-C אינם סמוכים', 'לא, זו צלע', 'לא, זו זווית'], correct: 0, explain: 'הקודקודים A ו-C נמצאים על צלע? בטרפז שבאיור A ו-C מחוברים בצלע AC ולכן במקרה הסרטוט הזה אינם אלכסון!' },
+      { q: 'אם שני ישרים מאונכים לאותו ישר שלישי במישור, מה היחס ביניהם?', svg: svgs.trapRight, options: ['מקבילים זה לזה', 'מאונכים זה לזה', 'נחתכים בנקודה אחת'], correct: 0, explain: 'כמו בלוח: AB ⊥ BD ו-CD ⊥ BD גורר AB || CD.' }
     ];
+
+    questions[23] = {
+      q: 'בטרפז ישר-זווית ABCD, איזה קטע הוא אלכסון?',
+      svg: svgs.trapRight,
+      options: ['הקטע AD', 'הקטע AB', 'הקטע BD'],
+      correct: 0,
+      explain: 'הקודקודים A ו-D אינם על אותה צלע, לכן AD הוא אלכסון.'
+    };
 
     const answers = new Array(questions.length).fill(null);
 
@@ -442,6 +471,15 @@
         title.textContent = `${qIdx + 1}. ${item.q}`;
         box.appendChild(title);
 
+        const layout = document.createElement('div');
+        layout.className = 'q-layout';
+
+        const svgWrap = document.createElement('div');
+        svgWrap.className = 'svg-box';
+        svgWrap.innerHTML = item.svg;
+        layout.appendChild(svgWrap);
+
+        const rightCol = document.createElement('div');
         const opts = document.createElement('div');
         opts.className = 'options';
 
@@ -472,16 +510,18 @@
           feedback.textContent = (isRight ? 'נכון! ' : 'לא בדיוק. ') + item.explain;
         }
 
-        box.appendChild(opts);
-        box.appendChild(feedback);
+        rightCol.appendChild(opts);
+        rightCol.appendChild(feedback);
+        layout.appendChild(rightCol);
+        box.appendChild(layout);
         container.appendChild(box);
       });
 
-      const score = answers.reduce(
-        (acc, ans, idx) => acc + (ans === questions[idx].correct ? 1 : 0),
-        0
-      );
+      const answeredCount = answers.filter((a) => a !== null).length;
+      const score = answers.reduce((acc, ans, idx) => acc + (ans === questions[idx].correct ? 1 : 0), 0);
       document.getElementById('score-text').textContent = `ציון: ${score} / ${questions.length}`;
+      document.getElementById('answered-text').textContent = `נענו: ${answeredCount} / ${questions.length}`;
+      document.getElementById('progress-bar').style.width = `${(answeredCount / questions.length) * 100}%`;
     }
 
     function resetQuiz() {
