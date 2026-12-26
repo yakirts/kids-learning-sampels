@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>הרפתקת הכפל - כיתה ב'</title>
+  <title>הרפתקת הכפל - כיתה ב' (40 תרגילים)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
@@ -65,7 +65,7 @@
         <h1 class="title-font text-2xl md:text-4xl font-bold text-indigo-700">הרפתקת הכפל לכיתה ב'</h1>
         <span class="text-3xl">✖️</span>
       </div>
-      <p class="mt-2 text-slate-600 font-medium text-base md:text-lg">לומדים בכיף איך כפל עובד, ומתרגלים 20 שאלות מגוונות!</p>
+      <p class="mt-2 text-slate-600 font-medium text-base md:text-lg">לומדים בכיף איך כפל עובד, ומתרגלים 40 שאלות מגוונות (בסיסיות ומתקדמות)!</p>
     </header>
 
     <!-- Navigation Tabs -->
@@ -74,7 +74,7 @@
         💡 איך לומדים כפל?
       </button>
       <button id="tab-practice" onclick="switchTab('practice')" class="px-6 py-3 rounded-2xl font-bold text-lg shadow-md transition transform hover:scale-105 bg-white text-indigo-700 border-2 border-indigo-200 hover:bg-indigo-50">
-        🎮 הגיע הזמן לתרגל! (20 תרגילים)
+        🎮 הגיע הזמן לתרגל! (40 תרגילים)
       </button>
     </div>
 
@@ -189,14 +189,15 @@
     <section id="section-practice" class="hidden pop-in">
       <!-- Progress & Score Bar -->
       <div class="bg-white/95 rounded-2xl p-4 shadow-md mb-5 flex flex-wrap items-center justify-between gap-4 border-2 border-indigo-100">
-        <div class="flex items-center gap-3">
-          <span class="font-bold text-indigo-700 text-lg">שאלה <span id="q-current">1</span> מתוך 20</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-indigo-700 text-lg">שאלה <span id="q-current">1</span> מתוך <span id="q-total">40</span></span>
+          <span id="q-level-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">רמה בסיסית</span>
           <span id="q-type-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700">תרגיל טכני</span>
         </div>
         <div class="flex items-center gap-4">
           <div class="font-bold text-emerald-600 text-lg">⭐ ניקוד: <span id="score">0</span></div>
           <div class="w-32 md:w-48 bg-slate-200 rounded-full h-3.5 overflow-hidden">
-            <div id="progress-bar" class="bg-gradient-to-l from-indigo-500 to-sky-400 h-full transition-all duration-300" style="width: 5%"></div>
+            <div id="progress-bar" class="bg-gradient-to-l from-indigo-500 to-sky-400 h-full transition-all duration-300" style="width: 2.5%"></div>
           </div>
         </div>
       </div>
@@ -229,11 +230,11 @@
       <!-- Summary Card -->
       <div id="summary-card" class="hidden bg-white/95 rounded-3xl p-8 md:p-12 shadow-xl border-4 border-emerald-300 text-center pop-in">
         <div class="text-6xl mb-4">🏆</div>
-        <h2 class="title-font text-3xl md:text-4xl font-bold text-emerald-700 mb-3">כל הכבוד! סיימתם את כל 20 התרגילים!</h2>
+        <h2 class="title-font text-3xl md:text-4xl font-bold text-emerald-700 mb-3">כל הכבוד! סיימתם את כל 40 התרגילים!</h2>
         <p id="summary-msg" class="text-xl text-slate-700 mb-6"></p>
         <div class="inline-block bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-8 py-4 mb-8">
           <div class="text-sm text-emerald-600 font-bold">הציון הסופי שלכם</div>
-          <div class="text-4xl font-extrabold text-emerald-700"><span id="final-score">0</span> / 20</div>
+          <div class="text-4xl font-extrabold text-emerald-700"><span id="final-score">0</span> / 40</div>
         </div>
         <div class="flex flex-wrap justify-center gap-4">
           <button onclick="restartQuiz()" class="px-8 py-3 rounded-2xl font-bold text-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg transition transform hover:scale-105">
@@ -312,28 +313,51 @@
       }
     }
 
-    // --- 20 Diverse Questions (10 Technical + 10 Word Problems) ---
+    // --- 40 Questions: 20 Basic (10 Technical + 10 Word) + 20 Advanced (10 Technical + 10 Word) ---
     const questions = [
-      { type: 'טכני', icon: '🧮', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">2 × 4</span>?', options: [6, 8, 10, 12], answer: 8, hint: 'זה כמו לחבר 4 + 4.' },
-      { type: 'מילולי', icon: '🍎', text: 'לדני יש 3 סלים, ובכל סל יש 2 תפוחים. כמה תפוחים יש לדני בסך הכול?', options: [5, 6, 7, 8], answer: 6, hint: 'חברו 3 פעמים את המספר 2 (2 + 2 + 2).' },
-      { type: 'טכני', icon: '🔢', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">3 × 3</span>?', options: [6, 9, 12, 15], answer: 9, hint: '3 ועוד 3 ועוד 3.' },
-      { type: 'מילולי', icon: '🚲', text: 'בחצר יש 4 אופניים. לכל זוג אופניים יש 2 גלגלים. כמה גלגלים יש בסך הכול?', options: [6, 8, 10, 12], answer: 8, hint: '4 קבוצות של 2 גלגלים (4 × 2).' },
-      { type: 'טכני', icon: '✨', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">5 × 2</span>?', options: [7, 10, 12, 15], answer: 10, hint: 'כמו לספור באצבעות של שתי ידיים (5 + 5).' },
-      { type: 'מילולי', icon: '🐱', text: 'יש 2 חתולים. לכל חתול יש 4 רגליים. כמה רגליים יש לשני החתולים יחד?', options: [6, 8, 10, 12], answer: 8, hint: '4 ועוד 4.' },
-      { type: 'טכני', icon: '0️⃣', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">7 × 0</span>?', options: [0, 1, 7, 10], answer: 0, hint: 'זכרו את חוק האפס! כל מספר כפול 0 שווה...' },
-      { type: 'מילולי', icon: '🍬', text: 'נועה קנתה 3 שקיות של סוכריות. בכל שקית יש 5 סוכריות. כמה סוכריות יש לנועה?', options: [8, 12, 15, 20], answer: 15, hint: '5 + 5 + 5 = ?' },
-      { type: 'טכני', icon: '1️⃣', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">9 × 1</span>?', options: [1, 8, 9, 10], answer: 9, hint: 'זכרו את חוק האחד! קבוצה אחת של 9 היא...' },
-      { type: 'מילולי', icon: '🌼', text: 'בגינה יש 4 עציצים. בכל עציץ יש 3 פרחים. כמה פרחים יש בגינה בסך הכול?', options: [7, 9, 12, 16], answer: 12, hint: '4 פעמים 3 (3 + 3 + 3 + 3).' },
-      { type: 'טכני', icon: '✖️', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">4 × 4</span>?', options: [8, 12, 16, 20], answer: 16, hint: '4 + 4 זה 8. תוסיפו עוד 4 + 4!' },
-      { type: 'מילולי', icon: '✋', text: 'ל-4 ילדים יש יד אחת מורמת. בכל יד יש 5 אצבעות. כמה אצבעות מורמות יש בסך הכול?', options: [9, 15, 20, 25], answer: 20, hint: 'ספרו בקפיצות של 5: 5, 10, 15...' },
-      { type: 'טכני', icon: '🔟', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">10 × 3</span>?', options: [13, 20, 30, 33], answer: 30, hint: '10 + 10 + 10.' },
-      { type: 'מילולי', icon: '📦', text: 'ליוסי יש 5 קופסאות של לגו. בכל קופסה יש 3 חלקים. כמה חלקים יש ליוסי?', options: [8, 12, 15, 18], answer: 15, hint: '5 × 3 זה בדיוק כמו 3 × 5!' },
-      { type: 'טכני', icon: '🎯', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">2 × 6</span>?', options: [8, 10, 12, 14], answer: 12, hint: 'זה כמו לחבר 6 + 6.' },
-      { type: 'מילולי', icon: '🍪', text: 'על השולחן יש 2 צלחות, ובכל צלחת יש 7 עוגיות. כמה עוגיות יש על השולחן?', options: [9, 12, 14, 16], answer: 14, hint: '7 ועוד 7.' },
-      { type: 'טכני', icon: '⭐', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">5 × 5</span>?', options: [10, 20, 25, 30], answer: 25, hint: '5, 10, 15, 20...' },
-      { type: 'מילולי', icon: '📚', text: 'בספרייה יש 4 מדפים. על כל מדף יש 5 ספרים. כמה ספרים יש בסך הכול?', options: [9, 16, 20, 24], answer: 20, hint: '5 + 5 + 5 + 5.' },
-      { type: 'טכני', icon: '🚀', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">3 × 6</span>?', options: [9, 15, 18, 21], answer: 18, hint: '6 + 6 זה 12. תוסיפו עוד 6!' },
-      { type: 'מילולי', icon: '🚗', text: 'במגרש החניה חונות 3 מכוניות. לכל מכונית יש 4 גלגלים. כמה גלגלים יש לכל המכוניות יחד?', options: [7, 10, 12, 16], answer: 12, hint: '3 קבוצות של 4 (4 + 4 + 4).' }
+      // 1-20: Basic
+      { level: 'בסיסי', type: 'טכני', icon: '🧮', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">2 × 4</span>?', options: [6, 8, 10, 12], answer: 8, hint: 'זה כמו לחבר 4 + 4.' },
+      { level: 'בסיסי', type: 'מילולי', icon: '🍎', text: 'לדני יש 3 סלים, ובכל סל יש 2 תפוחים. כמה תפוחים יש לדני בסך הכול?', options: [5, 6, 7, 8], answer: 6, hint: 'חברו 3 פעמים את המספר 2 (2 + 2 + 2).' },
+      { level: 'בסיסי', type: 'טכני', icon: '🔢', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">3 × 3</span>?', options: [6, 9, 12, 15], answer: 9, hint: '3 ועוד 3 ועוד 3.' },
+      { level: 'בסיסי', type: 'מילולי', icon: '🚲', text: 'בחצר יש 4 אופניים. לכל זוג אופניים יש 2 גלגלים. כמה גלגלים יש בסך הכול?', options: [6, 8, 10, 12], answer: 8, hint: '4 קבוצות של 2 גלגלים (4 × 2).' },
+      { level: 'בסיסי', type: 'טכני', icon: '✨', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">5 × 2</span>?', options: [7, 10, 12, 15], answer: 10, hint: 'כמו לספור באצבעות של שתי ידיים (5 + 5).' },
+      { level: 'בסיסי', type: 'מילולי', icon: '🐱', text: 'יש 2 חתולים. לכל חתול יש 4 רגליים. כמה רגליים יש לשני החתולים יחד?', options: [6, 8, 10, 12], answer: 8, hint: '4 ועוד 4.' },
+      { level: 'בסיסי', type: 'טכני', icon: '0️⃣', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">7 × 0</span>?', options: [0, 1, 7, 10], answer: 0, hint: 'זכרו את חוק האפס! כל מספר כפול 0 שווה...' },
+      { level: 'בסיסי', type: 'מילולי', icon: '🍬', text: 'נועה קנתה 3 שקיות של סוכריות. בכל שקית יש 5 סוכריות. כמה סוכריות יש לנועה?', options: [8, 12, 15, 20], answer: 15, hint: '5 + 5 + 5 = ?' },
+      { level: 'בסיסי', type: 'טכני', icon: '1️⃣', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">9 × 1</span>?', options: [1, 8, 9, 10], answer: 9, hint: 'זכרו את חוק האחד! קבוצה אחת של 9 היא...' },
+      { level: 'בסיסי', type: 'מילולי', icon: '🌼', text: 'בגינה יש 4 עציצים. בכל עציץ יש 3 פרחים. כמה פרחים יש בגינה בסך הכול?', options: [7, 9, 12, 16], answer: 12, hint: '4 פעמים 3 (3 + 3 + 3 + 3).' },
+      { level: 'בסיסי', type: 'טכני', icon: '✖️', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">4 × 4</span>?', options: [8, 12, 16, 20], answer: 16, hint: '4 + 4 זה 8. תוסיפו עוד 4 + 4!' },
+      { level: 'בסיסי', type: 'מילולי', icon: '✋', text: 'ל-4 ילדים יש יד אחת מורמת. בכל יד יש 5 אצבעות. כמה אצבעות מורמות יש בסך הכול?', options: [9, 15, 20, 25], answer: 20, hint: 'ספרו בקפיצות של 5: 5, 10, 15...' },
+      { level: 'בסיסי', type: 'טכני', icon: '🔟', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">10 × 3</span>?', options: [13, 20, 30, 33], answer: 30, hint: '10 + 10 + 10.' },
+      { level: 'בסיסי', type: 'מילולי', icon: '📦', text: 'ליוסי יש 5 קופסאות של לגו. בכל קופסה יש 3 חלקים. כמה חלקים יש ליוסי?', options: [8, 12, 15, 18], answer: 15, hint: '5 × 3 זה בדיוק כמו 3 × 5!' },
+      { level: 'בסיסי', type: 'טכני', icon: '🎯', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">2 × 6</span>?', options: [8, 10, 12, 14], answer: 12, hint: 'זה כמו לחבר 6 + 6.' },
+      { level: 'בסיסי', type: 'מילולי', icon: '🍪', text: 'על השולחן יש 2 צלחות, ובכל צלחת יש 7 עוגיות. כמה עוגיות יש על השולחן?', options: [9, 12, 14, 16], answer: 14, hint: '7 ועוד 7.' },
+      { level: 'בסיסי', type: 'טכני', icon: '⭐', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">5 × 5</span>?', options: [10, 20, 25, 30], answer: 25, hint: '5, 10, 15, 20...' },
+      { level: 'בסיסי', type: 'מילולי', icon: '📚', text: 'בספרייה יש 4 מדפים. על כל מדף יש 5 ספרים. כמה ספרים יש בסך הכול?', options: [9, 16, 20, 24], answer: 20, hint: '5 + 5 + 5 + 5.' },
+      { level: 'בסיסי', type: 'טכני', icon: '🚀', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">3 × 6</span>?', options: [9, 15, 18, 21], answer: 18, hint: '6 + 6 זה 12. תוסיפו עוד 6!' },
+      { level: 'בסיסי', type: 'מילולי', icon: '🚗', text: 'במגרש החניה חונות 3 מכוניות. לכל מכונית יש 4 גלגלים. כמה גלגלים יש לכל המכוניות יחד?', options: [7, 10, 12, 16], answer: 12, hint: '3 קבוצות של 4 (4 + 4 + 4).' },
+
+      // 21-40: Advanced (10 Technical + 10 Word)
+      { level: 'מתקדם', type: 'טכני', icon: '🧠', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">6 × 7</span>?', options: [36, 42, 48, 54], answer: 42, hint: '6 × 6 זה 36. הוסיפו עוד 6!' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🎟️', text: 'לכל תלמיד בכיתה יש 6 כרטיסים. בכיתה יש 8 תלמידים. כמה כרטיסים יש לכולם יחד?', options: [42, 46, 48, 56], answer: 48, hint: '8 × 6 זה כמו 8 × 5 ועוד 8 × 1 (40 + 8).' },
+      { level: 'מתקדם', type: 'טכני', icon: '⚡', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">7 × 8</span>?', options: [54, 56, 63, 64], answer: 56, hint: 'זוכרים את החרוז? 56 = 7 × 8!' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🚌', text: 'בטיול יש 4 אוטובוסים. בכל אוטובוס יושבים 12 ילדים. כמה ילדים יצאו לטיול?', options: [36, 44, 48, 52], answer: 48, hint: 'פרקו: (4 × 10) + (4 × 2) = 40 + 8.' },
+      { level: 'מתקדם', type: 'טכני', icon: '🧩', text: 'איזה מספר חסר? <span dir="ltr" class="text-indigo-700 font-extrabold">? × 9 = 63</span>', options: [6, 7, 8, 9], answer: 7, hint: 'איזה מספר כפול 9 נותן 63? נסו 7.' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🍕', text: 'הזמינו 7 מגשי פיצה. כל מגש חתוך ל-8 משולשים. כמה משולשים יש בסך הכול?', options: [49, 54, 56, 64], answer: 56, hint: '7 קבוצות של 8.' },
+      { level: 'מתקדם', type: 'טכני', icon: '🔥', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">8 × 9</span>?', options: [64, 72, 81, 88], answer: 72, hint: '8 × 10 זה 80. תורידו 8!' },
+      { level: 'מתקדם', type: 'מילולי', icon: '📦', text: 'בחנות יש 9 ארגזים. בכל ארגז 6 בקבוקי מיץ, אבל 2 בקבוקים נשברו. כמה בקבוקים שלמים נשארו?', options: [52, 54, 56, 58], answer: 52, hint: 'קודם חשבו 9 × 6 = 54, ואז הפחיתו 2.' },
+      { level: 'מתקדם', type: 'טכני', icon: '💯', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">12 × 5</span>?', options: [50, 55, 60, 65], answer: 60, hint: '10 × 5 = 50, ועוד 2 × 5 = 10.' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🧱', text: 'מאיה בונה מגדל מ-6 שורות. בכל שורה יש 9 קוביות. כמה קוביות במגדל?', options: [45, 52, 54, 63], answer: 54, hint: '6 × 9 = 54.' },
+      { level: 'מתקדם', type: 'טכני', icon: '⚖️', text: 'מה גדול יותר? <span dir="ltr" class="text-indigo-700 font-extrabold">6 × 8</span> או <span dir="ltr" class="text-indigo-700 font-extrabold">7 × 7</span>?', options: [48, 49, 50, 56], answer: 49, hint: '6 × 8 = 48, ו-7 × 7 = 49. מה התוצאה הגדולה?' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🪙', text: 'לרון יש 8 מטבעות של 5 ש"ח ו-3 מטבעות של 2 ש"ח. כמה כסף יש לו בסך הכול?', options: [40, 43, 46, 50], answer: 46, hint: '8 × 5 = 40, ו-3 × 2 = 6. חברו אותם!' },
+      { level: 'מתקדם', type: 'טכני', icon: '👑', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">9 × 9</span>?', options: [72, 79, 81, 90], answer: 81, hint: '9 × 10 = 90. תורידו 9!' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🎭', text: 'באולם הקולנוע יש 7 שורות. בכל שורה 11 כיסאות. כמה כיסאות יש באולם?', options: [70, 77, 81, 88], answer: 77, hint: '7 × 10 = 70, ועוד 7 × 1 = 7.' },
+      { level: 'מתקדם', type: 'טכני', icon: '🔍', text: 'איזה מספר חסר? <span dir="ltr" class="text-indigo-700 font-extrabold">8 × ? = 64</span>', options: [6, 7, 8, 9], answer: 8, hint: '8 כפול איזה מספר שווה 64?' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🧁', text: 'אפיתם 5 תבניות של קאפקייקס. בכל תבנית 6 יחידות. חילקתם 4 לחברים. כמה נשארו?', options: [24, 26, 28, 30], answer: 26, hint: '5 × 6 = 30, פחות 4.' },
+      { level: 'מתקדם', type: 'טכני', icon: '📐', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">11 × 6</span>?', options: [60, 62, 66, 72], answer: 66, hint: '10 × 6 + 6.' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🐝', text: 'בכוורת יש 6 תאים. בכל תא 9 דבורים. כמה דבורים יש ב-2 כוורות כאלה?', options: [54, 96, 108, 118], answer: 108, hint: 'כוורת אחת: 6 × 9 = 54. כפול 2 = 108.' },
+      { level: 'מתקדם', type: 'טכני', icon: '🏁', text: 'כמה זה <span dir="ltr" class="text-indigo-700 font-extrabold">12 × 4</span>?', options: [40, 44, 48, 52], answer: 48, hint: '10 × 4 + 2 × 4.' },
+      { level: 'מתקדם', type: 'מילולי', icon: '🎒', text: 'בכל חבילה יש 8 עפרונות. קנו 6 חבילות ונתנו 5 עפרונות לכיתה ב\'. כמה עפרונות נשארו?', options: [41, 43, 45, 48], answer: 43, hint: '6 × 8 = 48, פחות 5.' }
     ];
 
     let currentIdx = 0;
@@ -344,11 +368,18 @@
       answered = false;
       const q = questions[currentIdx];
       document.getElementById('q-current').textContent = currentIdx + 1;
+      document.getElementById('q-total').textContent = questions.length;
       document.getElementById('progress-bar').style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
 
-      const badge = document.getElementById('q-type-badge');
-      badge.textContent = q.type === 'טכני' ? 'תרגיל טכני 🧮' : 'בעיה מילולית 📖';
-      badge.className = q.type === 'טכני'
+      const levelBadge = document.getElementById('q-level-badge');
+      levelBadge.textContent = q.level === 'בסיסי' ? 'רמה בסיסית 🌱' : 'רמה מתקדמת 🔥';
+      levelBadge.className = q.level === 'בסיסי'
+        ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700'
+        : 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+
+      const typeBadge = document.getElementById('q-type-badge');
+      typeBadge.textContent = q.type === 'טכני' ? 'תרגיל טכני 🧮' : 'בעיה מילולית 📖';
+      typeBadge.className = q.type === 'טכני'
         ? 'px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700'
         : 'px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-700';
 
@@ -427,8 +458,8 @@
       document.getElementById('final-score').textContent = score;
 
       let msg = '';
-      if (score >= 18) msg = 'אלופי הכפל! אתם ממש מדהימים! 🌟';
-      else if (score >= 14) msg = 'עבודה מצוינת! עוד קצת תרגול ותהיו מושלמים! 🚀';
+      if (score >= 36) msg = 'אלופי הכפל! שלטתם גם בבסיס וגם במתקדם! 🌟';
+      else if (score >= 28) msg = 'עבודה מצוינת! עוד קצת תרגול ותהיו מושלמים! 🚀';
       else msg = 'התחלה נהדרת! שווה לחזור להסבר ולנסות שוב כדי להשתפר! 💪';
 
       document.getElementById('summary-msg').textContent = msg;
