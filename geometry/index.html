@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>גיאומטריה: מאונכים, מקבילים ואלכסונים</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #162032;
+      --muted: #526075;
+      --primary: #1d4ed8;
+      --primary-soft: #e8efff;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --border: #dce3ee;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(22, 32, 50, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Heebo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      opacity: 0.92;
+      font-size: 1.05rem;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: -1.2rem auto 3rem;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      background: var(--card);
+      padding: 0.75rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .nav-pills button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pills button:hover,
+    .nav-pills button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn.secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+    }
+
+    .note {
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .question {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-top: 1rem;
+      background: #fcfdff;
+    }
+
+    .question h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.05rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .option-btn {
+      text-align: right;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.correct {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .feedback {
+      margin-top: 0.6rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .score-banner {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>מושגי יסוד בגיאומטריה</h1>
+    <p>סיכום אינטראקטיבי של הלוח: ישרים וצלעות מאונכות, ישרים מקבילים, אלכסון ותרגול על מרובע ABCD</p>
+  </header>
+
+  <main>
+    <nav class="nav-pills" aria-label="ניווט בין נושאים">
+      <button class="active" data-target="sec-perp">מאונכים</button>
+      <button data-target="sec-para">מקבילים</button>
+      <button data-target="sec-diag">אלכסון</button>
+      <button data-target="sec-abcd">תרגול ABCD</button>
+      <button data-target="sec-quiz">חידון הבנה</button>
+    </nav>
+
+    <section id="sec-perp" class="card">
+      <h2>1. ישרים וצלעות מאונכות</h2>
+      <p><strong>ישרים מאונכים</strong> הם ישרים שנחתכים כך שבנקודת המפגש ביניהם נוצרת <strong>זווית ישרה (90°)</strong>. <strong>צלעות מאונכות</strong> הן צלעות שבנקודת המפגש ביניהן נוצרת זווית ישרה.</p>
+      <div class="grid-2">
+        <div class="svg-box">
+          <svg viewBox="0 0 320 200" aria-label="תרשים ישרים מאונכים">
+            <line x1="40" y1="145" x2="280" y2="145" stroke="#162032" stroke-width="3" />
+            <line x1="160" y1="25" x2="160" y2="145" stroke="#1d4ed8" stroke-width="3" />
+            <polyline points="160,125 180,125 180,145" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <circle cx="160" cy="145" r="4.5" fill="#162032" />
+            <text x="188" y="136" font-size="14" fill="#dc2626" font-weight="700">90°</text>
+          </svg>
+        </div>
+        <div>
+          <div class="note">סימון הזווית הקטנה בפינת המפגש מסמן זווית ישרה (90°).</div>
+          <div class="controls">
+            <button class="btn secondary" onclick="togglePerpHighlight()">הדגש / הסתר סימון 90°</button>
+          </div>
+          <p id="perp-status" class="feedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-para" class="card">
+      <h2>2. ישרים מקבילים</h2>
+      <p><strong>ישרים מקבילים</strong> הם ישרים השומרים על מרחק קבוע זה מזה ו<strong>לא ייפגשו לעולם</strong>, גם אם נמשיך אותם בלי סוף.</p>
+      <div class="grid-2">
+        <div class="svg-box">
+          <svg id="para-svg" viewBox="0 0 320 180" aria-label="תרשים ישרים מקבילים">
+            <line x1="35" y1="60" x2="285" y2="60" stroke="#0f766e" stroke-width="3.5" />
+            <line x1="35" y1="120" x2="285" y2="120" stroke="#0f766e" stroke-width="3.5" />
+            <line id="para-dist" x1="160" y1="60" x2="160" y2="120" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="170" y="95" font-size="13" fill="#b45309" font-weight="700">מרחק קבוע</text>
+          </svg>
+        </div>
+        <div>
+          <div class="controls">
+            <button class="btn secondary" onclick="toggleParaDistance()">הצג / הסתר קו המרחק</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-diag" class="card">
+      <h2>3. אלכסון במצולע</h2>
+      <p><strong>אלכסון</strong> הוא קטע המחבר בין <strong>שני קודקודים שאינם על אותה צלע</strong> (כלומר אינם סמוכים).</p>
+      <div class="grid-2">
+        <div class="svg-box">
+          <svg viewBox="0 0 320 200" aria-label="תרשים אלכסונים במרובע">
+            <polygon points="80,45 245,45 270,155 55,155" fill="#f1f5f9" stroke="#162032" stroke-width="3" />
+            <line id="diag-1" x1="80" y1="45" x2="270" y2="155" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.25" />
+            <line id="diag-2" x1="245" y1="45" x2="55" y2="155" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.25" />
+          </svg>
+        </div>
+        <div>
+          <div class="controls">
+            <button class="btn secondary" onclick="toggleDiagonals()">הצג / הסתר אלכסונים</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-abcd" class="card">
+      <h2>4. תרגול מהלוח: מרובע ABCD</h2>
+      <p>בסרטוט שלפנינו: צלע <strong>AB</strong> מאונכת לצלע <strong>BD</strong>, וצלע <strong>BD</strong> מאונכת לצלע <strong>CD</strong>.</p>
+      <div class="grid-2">
+        <div class="svg-box">
+          <svg viewBox="0 0 340 220" aria-label="מרובע ABCD">
+            <polygon points="105,55 245,55 245,165 75,165" fill="#eff6ff" stroke="#162032" stroke-width="3" />
+            <polyline points="227,55 227,73 245,73" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <polyline points="227,165 227,147 245,147" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <text x="95" y="45" font-size="18" font-weight="800">A</text>
+            <text x="252" y="45" font-size="18" font-weight="800">B</text>
+            <text x="58" y="185" font-size="18" font-weight="800">C</text>
+            <text x="250" y="185" font-size="18" font-weight="800">D</text>
+          </svg>
+        </div>
+        <div class="note">
+          מסקנה: מכיוון שגם AB וגם CD מאונכות לאותה צלע BD, הן <strong>מקבילות זו לזו</strong> (AB || CD).
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-quiz" class="card">
+      <h2>5. חידון הבנה</h2>
+      <div id="quiz-container"></div>
+      <div class="score-banner">
+        <span id="score-text">ציון: 0 / 5</span>
+        <button class="btn" onclick="resetQuiz()">אפס חידון</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ניווט בין כרטיסיות (גלילה חלקה)
+    document.querySelectorAll('.nav-pills button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-pills button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    let perpVisible = true;
+    function togglePerpHighlight() {
+      perpVisible = !perpVisible;
+      const poly = document.querySelector('#sec-perp polyline');
+      const txt = document.querySelector('#sec-perp text');
+      poly.style.opacity = perpVisible ? '1' : '0.15';
+      txt.style.opacity = perpVisible ? '1' : '0.15';
+      document.getElementById('perp-status').textContent = perpVisible
+        ? 'זווית ישרה (90°) מודגשת.'
+        : 'סימון הזווית הישרה מוסתר.';
+    }
+
+    let paraDistVisible = true;
+    function toggleParaDistance() {
+      paraDistVisible = !paraDistVisible;
+      document.getElementById('para-dist').style.opacity = paraDistVisible ? '1' : '0';
+      document.querySelector('#para-svg text').style.opacity = paraDistVisible ? '1' : '0';
+    }
+
+    let diagVisible = false;
+    function toggleDiagonals() {
+      diagVisible = !diagVisible;
+      const op = diagVisible ? '1' : '0.25';
+      document.getElementById('diag-1').style.opacity = op;
+      document.getElementById('diag-2').style.opacity = op;
+    }
+
+    const questions = [
+      {
+        q: 'מה מאפיין ישרים מאונכים?',
+        options: [
+          'הם לא נפגשים לעולם',
+          'הם נחתכים ויוצרים זווית ישרה (90°)',
+          'הם מחברים שני קודקודים שאינם סמוכים'
+        ],
+        correct: 1,
+        explain: 'ישרים מאונכים נחתכים כך שבנקודת המפגש נוצרת זווית של 90°.'
+      },
+      {
+        q: 'מהי ההגדרה הנכונה לישרים מקבילים?',
+        options: [
+          'ישרים שיוצרים זווית ישרה',
+          'ישרים שלא ייפגשו לעולם',
+          'קטעים שיוצאים מאותו קודקוד'
+        ],
+        correct: 1,
+        explain: 'ישרים מקבילים שומרים על מרחק קבוע ולא נפגשים לעולם.'
+      },
+      {
+        q: 'מהו אלכסון במצולע?',
+        options: [
+          'קטע המחבר שני קודקודים שאינם על אותה צלע',
+          'צלע שיוצרת זווית 90° עם הבסיס',
+          'היקף המצולע'
+        ],
+        correct: 0,
+        explain: 'אלכסון מחבר קודקודים שאינם סמוכים.'
+      },
+      {
+        q: 'במרובע ABCD מהלוח: AB ⊥ BD וגם CD ⊥ BD. מה נכון לומר על AB ו-CD?',
+        options: [
+          'הן מקבילות זו לזו',
+          'הן נפגשות בנקודה D',
+          'אין קשר ביניהן'
+        ],
+        correct: 0,
+        explain: 'שתי צלעות המאונכות לאותה צלע מקבילות זו לזו.'
+      },
+      {
+        q: 'כמה אלכסונים יש למרובע?',
+        options: ['1', '2', '4'],
+        correct: 1,
+        explain: 'לכל מרובע יש 2 אלכסונים המחברים את זוגות הקודקודים הנגדיים.'
+      }
+    ];
+
+    const answers = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      questions.forEach((item, qIdx) => {
+        const box = document.createElement('div');
+        box.className = 'question';
+
+        const title = document.createElement('h3');
+        title.textContent = `${qIdx + 1}. ${item.q}`;
+        box.appendChild(title);
+
+        const opts = document.createElement('div');
+        opts.className = 'options';
+
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback';
+
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = optText;
+
+          if (answers[qIdx] !== null) {
+            if (oIdx === item.correct) btn.classList.add('correct');
+            else if (oIdx === answers[qIdx]) btn.classList.add('wrong');
+          }
+
+          btn.addEventListener('click', () => {
+            answers[qIdx] = oIdx;
+            renderQuiz();
+          });
+
+          opts.appendChild(btn);
+        });
+
+        if (answers[qIdx] !== null) {
+          const isRight = answers[qIdx] === item.correct;
+          feedback.style.color = isRight ? 'var(--accent)' : 'var(--danger)';
+          feedback.textContent = (isRight ? 'נכון! ' : 'לא בדיוק. ') + item.explain;
+        }
+
+        box.appendChild(opts);
+        box.appendChild(feedback);
+        container.appendChild(box);
+      });
+
+      const score = answers.reduce(
+        (acc, ans, idx) => acc + (ans === questions[idx].correct ? 1 : 0),
+        0
+      );
+      document.getElementById('score-text').textContent = `ציון: ${score} / ${questions.length}`;
+    }
+
+    function resetQuiz() {
+      answers.fill(null);
+      renderQuiz();
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
